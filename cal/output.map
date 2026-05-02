@@ -1,0 +1,83 @@
+
+There are no discarded input sections
+
+Memory Configuration
+
+Name             Origin             Length             Attributes
+FLASH            0x08000000         0x00080000         xr
+RAM              0x20000000         0x00020000         xrw
+*default*        0x00000000         0xffffffff
+
+Linker script and memory map
+
+LOAD /tmp/ccrj7Q7M.o
+LOAD /tmp/ccf5C4iW.o
+LOAD /tmp/cc3chOJR.o
+
+.isr_vector
+ *(.isr_vector)
+
+.text           0x08000000       0xbe
+ *(.text)
+ .text          0x08000000       0x10 /tmp/ccrj7Q7M.o
+                0x08000000                Reset_Handler
+ .text          0x08000010       0x38 /tmp/ccf5C4iW.o
+                0x08000010                main
+ .text          0x08000048       0x76 /tmp/cc3chOJR.o
+                0x08000048                add
+                0x08000062                sub
+                0x0800007c                mul
+                0x08000098                divi
+ *(.rodata)
+
+.glue_7         0x080000c0        0x0
+ .glue_7        0x080000c0        0x0 linker stubs
+
+.glue_7t        0x080000c0        0x0
+ .glue_7t       0x080000c0        0x0 linker stubs
+
+.vfp11_veneer   0x080000c0        0x0
+ .vfp11_veneer  0x080000c0        0x0 linker stubs
+
+.v4_bx          0x080000c0        0x0
+ .v4_bx         0x080000c0        0x0 linker stubs
+
+.iplt           0x080000c0        0x0
+ .iplt          0x080000c0        0x0 /tmp/ccrj7Q7M.o
+
+.rel.dyn        0x080000c0        0x0
+ .rel.iplt      0x080000c0        0x0 /tmp/ccrj7Q7M.o
+
+.data           0x20000000        0x0
+ *(.data)
+ .data          0x20000000        0x0 /tmp/ccrj7Q7M.o
+ .data          0x20000000        0x0 /tmp/ccf5C4iW.o
+ .data          0x20000000        0x0 /tmp/cc3chOJR.o
+
+.igot.plt       0x20000000        0x0
+ .igot.plt      0x20000000        0x0 /tmp/ccrj7Q7M.o
+
+.bss            0x20000000        0x0
+ *(.bss)
+ .bss           0x20000000        0x0 /tmp/ccrj7Q7M.o
+ .bss           0x20000000        0x0 /tmp/ccf5C4iW.o
+ .bss           0x20000000        0x0 /tmp/cc3chOJR.o
+ *(COMMON)
+                0x20020000                        _stack_top = (ORIGIN (RAM) + LENGTH (RAM))
+OUTPUT(output.elf elf32-littlearm)
+LOAD linker stubs
+
+.ARM.attributes
+                0x00000000       0x29
+ .ARM.attributes
+                0x00000000       0x1b /tmp/ccrj7Q7M.o
+ .ARM.attributes
+                0x0000001b       0x2d /tmp/ccf5C4iW.o
+ .ARM.attributes
+                0x00000048       0x2d /tmp/cc3chOJR.o
+
+.comment        0x00000000       0x26
+ .comment       0x00000000       0x26 /tmp/ccf5C4iW.o
+                                 0x27 (size before relaxing)
+ .comment       0x00000026        0x0 /tmp/cc3chOJR.o
+                                 0x27 (size before relaxing)
